@@ -16,6 +16,7 @@ namespace Breakout.Entities
         // Functions
         protected virtual void InternalInitialize()
         {
+            SizeMode = SizeMode.None;
         }
         
         protected override void Cleanup()
@@ -31,22 +32,33 @@ namespace Breakout.Entities
         {
             Remove();
 
+            (Scene as Scenes.GameScene)?.Shake(20);
+
+            for(int i = 0; i < 30; i++)
+            {
+                var particle = Scene.Entities.Create<BrickParticle>();
+                particle.Position = Position + new Vec2(Random.NextDouble() * Size.X, Random.NextDouble() * Size.Y);
+                particle.Color = Color;
+                particle.Life = particle.MaxLife = 0.4 + Random.NextDouble() * 0.5;
+                var angle = Random.NextDouble() * Math.PI * 2;
+                var speed = 100 + Random.NextDouble() * 300;
+                particle.Velocity = new Vec2(Math.Cos(angle) * speed, Math.Sin(angle) * speed - 150);
+            }
+
             var randSpawn = Random.NextDouble();
 
             if(randSpawn <= 0.25)
             {
-                var randPower = Random.NextDouble();
-                if(randPower <= 0.3)
+                var spawnPosition = Position + new Vec2(Size.X / 3, 0);
+                switch(Random.Next(7))
                 {
-                    Scene.Entities.Create<PowerupSpeedUp>().Position = Position + new Vec2(Size.X / 3, 0);
-                }
-                else if(randPower <= 0.6)
-                {
-                    Scene.Entities.Create<PowerupSpeedDown>().Position = Position + new Vec2(Size.X / 3, 0);
-                }
-                else
-                {
-                    Scene.Entities.Create<PowerupBalls>().Position = Position + new Vec2(Size.X / 3, 0);
+                    case 0: Scene.Entities.Create<PowerupSpeedUp>().Position = spawnPosition; break;
+                    case 1: Scene.Entities.Create<PowerupSpeedDown>().Position = spawnPosition; break;
+                    case 2: Scene.Entities.Create<PowerupBalls>().Position = spawnPosition; break;
+                    case 3: Scene.Entities.Create<PowerupWidePad>().Position = spawnPosition; break;
+                    case 4: Scene.Entities.Create<PowerupShrinkPad>().Position = spawnPosition; break;
+                    case 5: Scene.Entities.Create<PowerupSplit>().Position = spawnPosition; break;
+                    default: Scene.Entities.Create<PowerupFireball>().Position = spawnPosition; break;
                 }
             }
         }

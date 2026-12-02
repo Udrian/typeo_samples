@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
 
@@ -23,7 +24,10 @@ namespace Breakout.Entities
         
         public override void Draw(ICanvas canvas)
         {
-            base.Draw(canvas);
+            // A single ball to show that one more ball is coming
+            var bounds = new Rectangle(Position + Size * 0.1, Size * 0.8);
+            canvas.DrawCircle(bounds, true, Color);
+            canvas.DrawCircle(bounds, false, Color.White);
         }
 
         public override void Pickup()

@@ -14,6 +14,7 @@ namespace Breakout.Entities
         // Functions
         protected virtual void InternalInitialize()
         {
+            SizeMode = SizeMode.None;
             Speed = Scene.Window.Size.Y / 4;
         }
         
@@ -23,6 +24,7 @@ namespace Breakout.Entities
         
         public virtual void Update(double dt)
         {
+            if(PierceTime > 0) PierceTime -= dt;
             Position += Direction * Speed * dt;
             if(Position.Y <= 0)
             {
@@ -53,41 +55,38 @@ namespace Breakout.Entities
 
                 if(Math.Abs(dx) <= w && Math.Abs(dy) <= h)
                 {
-                    var wy = w * dy;
-                    var hx = h * dx;
-
-                    if(wy > hx)
+                    if(PierceTime > 0)
                     {
-                        if(wy > -hx)
-                        {
-                            Direction = Direction.SetY(Math.Abs(Direction.Y));
-                        }
-                        else
-                        {
-                            Direction = Direction.SetX(-Math.Abs(Direction.X));
-                        }
+                        brick.Hit();
+                        continue;
                     }
 
+                    // Reflect on the axis with the smallest overlap and push the ball out of the brick
+                    var overlapX = w - Math.Abs(dx);
+                    var overlapY = h - Math.Abs(dy);
+
+                    if(overlapX < overlapY)
+                    {
+                        var sign = dx < 0 ? -1 : 1;
+                        Direction = Direction.SetX(sign * Math.Abs(Direction.X));
+                        Position = Position.SetX(Position.X + sign * overlapX);
+                    }
                     else
                     {
-                        if(wy > -hx)
-                        {
-                            Direction = Direction.SetX(Math.Abs(Direction.X));
-                        }
-                        else
-                        {
-                            Direction = Direction.SetY(-Math.Abs(Direction.Y));
-                        }
+                        var sign = dy < 0 ? -1 : 1;
+                        Direction = Direction.SetY(sign * Math.Abs(Direction.Y));
+                        Position = Position.SetY(Position.Y + sign * overlapY);
                     }
 
                     brick.Hit();
+                    break;
                 }
             }
         }
         
         public virtual void Draw(ICanvas canvas)
         {
-            canvas.DrawRectangle(Position, Size, true, Color.CapeHoney);
+            canvas.DrawCircle(new Rectangle(Position, Size), true, PierceTime > 0 ? Color.Orange : Color.CapeHoney);
         }
     }
 }
