@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
@@ -7,8 +8,9 @@ using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;
 
 namespace Breakout.Entities
 {
-    partial class Ball : Entity2d, IHasScene
+    partial class Ball : Entity2d
     {
+        [TypeOInject]
         public Scene Scene { get; set; }
         
         // Functions
@@ -48,6 +50,8 @@ namespace Breakout.Entities
 
             foreach(var brick in Scene.Entities.List<Brick>())
             {
+                if(brick.Hidden) continue;
+
                 var w = 0.5 * (Size.X + brick.Size.X);
                 var h = 0.5 * (Size.Y + brick.Size.Y);
                 var dx = (Position + Size / 2).X - (brick.Position + brick.Size / 2).X;
@@ -57,7 +61,7 @@ namespace Breakout.Entities
                 {
                     if(PierceTime > 0)
                     {
-                        brick.Hit();
+                        brick.Hit(true);
                         continue;
                     }
 
@@ -78,7 +82,7 @@ namespace Breakout.Entities
                         Position = Position.SetY(Position.Y + sign * overlapY);
                     }
 
-                    brick.Hit();
+                    brick.Hit(false);
                     break;
                 }
             }

@@ -4,8 +4,9 @@
 
 using TypeOEngine.Typedeaf.Core.Engine;
 using TypeOEngine.Typedeaf.Basic2d;
-using TypeOEngine.Typedeaf.Desktop;
 using TypeOEngine.Typedeaf.TK;
+using TypeOEngine.Typedeaf.Desktop;
+using TypeOEngine.Typedeaf.Sound;
 
 namespace Breakout
 {
@@ -16,8 +17,9 @@ namespace Breakout
         {
             TypeO.Create<BreakoutGame>("Breakout")
             .LoadModule<Basic2dModule>()
-            .LoadModule<DesktopModule>()
             .LoadModule<TKModule>()
+            .LoadModule<DesktopModule>()
+            .LoadModule<SoundModule>()
                 .Start();
         }
     }

@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
@@ -7,8 +8,9 @@ using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;
 
 namespace Breakout.Entities
 {
-    abstract partial class Powerup : Entity2d, IHasScene
+    abstract partial class Powerup : Entity2d
     {
+        [TypeOInject]
         public Scene Scene { get; set; }
 
         // Functions

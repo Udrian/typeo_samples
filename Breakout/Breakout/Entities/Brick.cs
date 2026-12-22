@@ -1,17 +1,22 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
 using TypeOEngine.Typedeaf.Core.Interfaces;
 using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;
+using TypeOEngine.Typedeaf.Core.Engine.Events;
 
 namespace Breakout.Entities
 {
-    partial class Brick : Entity2d, IHasScene
+    partial class Brick : Entity2d
     {
+        [TypeOInject]
         public Scene Scene { get; set; }
 
         public Random Random { get; set; } = new Random();
+
+        private bool WasPierced = false;
 
         // Functions
         protected virtual void InternalInitialize()
@@ -28,9 +33,11 @@ namespace Breakout.Entities
             canvas.DrawRectangle(Position, Size, true, Color);
         }
 
-        public void Hit()
+        public void Hit(bool pierce)
         {
-            Remove();
+            Hidden = true;
+            WasPierced = pierce;
+            OnHit?.Emit(new TypeOEvent());
 
             (Scene as Scenes.GameScene)?.Shake(20);
 
@@ -61,6 +68,26 @@ namespace Breakout.Entities
                     default: Scene.Entities.Create<PowerupFireball>().Position = spawnPosition; break;
                 }
             }
+
+            Sound.OnComplete.Subscribe((TypeOEvent e) => Remove());
+        }
+    
+        // Condition: OnBoom
+        // TypeD method: ["condition","$condition-1df7e8c815b2424fadb4c4625152e562",""]
+        private bool Condition_OnBoom()
+        {
+            return WasPierced;
+        }
+
+        // Condition: OnNormal
+        // TypeD method: ["condition","$condition-e3580b7b2ff44109b05a242a2ac3418f",""]
+        private bool Condition_OnNormal()
+        {
+            return !WasPierced;
+        }
+    
+        partial void On_0eb0cf9cb0a942a4b0b60215557d4993_OnComplete_Self(global::TypeOEngine.Typedeaf.Core.Engine.Events.TypeOEvent e)
+        {
         }
     }
 }

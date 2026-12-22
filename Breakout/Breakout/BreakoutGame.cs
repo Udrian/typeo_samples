@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;
@@ -7,6 +8,7 @@ namespace Breakout
 {
     partial class BreakoutGame : Game
     {
+        [TypeOInject]
         public KeyboardInputService KeyboardInputService { get; set; }
         
         // Functions

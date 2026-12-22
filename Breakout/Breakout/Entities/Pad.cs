@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
@@ -8,11 +9,15 @@ using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;
 
 namespace Breakout.Entities
 {
-    partial class Pad : Entity2d, IHasScene, IHasGame
+    partial class Pad : Entity2d
     {
+        [TypeOInject]
         public Scene Scene { get; set; }
+        [TypeOInject]
         public Game Game { get; set; }
-        public KeyboardInputService KeyboardInputService { get; set; }
+        [TypeOInject]
+        public KeyboardInputService KeyboardInputService { get; set; }
+
         public int Blocks { get { return (int)(Size.X / BlockSize); } set { Size = new Vec2(value * BlockSize, BlockSize); } }
 
         // Functions
@@ -93,6 +98,7 @@ namespace Breakout.Entities
                     ball.Speed *= 1.03;
                     (Scene as Scenes.GameScene)?.Shake(8);
                     ball.Position = ball.Position.SetY(Position.Y - ball.Size.Y - 1);
+                    SoundBounce.Play();
                 }
             }
 
@@ -116,6 +122,7 @@ namespace Breakout.Entities
                     r1y + r1h >= r2y &&
                     r1y <= r2y + r2h)
                 {
+                    SoundPowerup.Play();
                     powerup.Pickup();
                     powerup.Remove();
                 }
