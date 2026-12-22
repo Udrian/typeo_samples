@@ -4,8 +4,8 @@
 
 using TypeOEngine.Typedeaf.Core.Engine;
 using TypeOEngine.Typedeaf.Basic2d;
-using TypeOEngine.Typedeaf.Desktop;
 using TypeOEngine.Typedeaf.TK;
+using TypeOEngine.Typedeaf.Desktop;
 
 namespace Particles
 {
@@ -16,8 +16,8 @@ namespace Particles
         {
             TypeO.Create<ParticlesGame>("Particles")
             .LoadModule<Basic2dModule>()
-            .LoadModule<DesktopModule>()
             .LoadModule<TKModule>()
+            .LoadModule<DesktopModule>()
                 .Start();
         }
     }

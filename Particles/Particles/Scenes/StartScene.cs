@@ -1,4 +1,5 @@
 using TypeOEngine.Typedeaf.Core;
+using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
 
 namespace Particles.Scenes
 {
@@ -6,6 +7,15 @@ namespace Particles.Scenes
     {
         // Functions
         protected virtual void InternalInitialize()
+        {
+            
+        }
+
+        protected virtual void InternalUpdate(double dt)
+        {
+        }
+
+        protected virtual void InternalDraw(ICanvas canvas)
         {
         }
         
