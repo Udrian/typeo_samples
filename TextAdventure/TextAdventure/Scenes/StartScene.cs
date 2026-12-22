@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TextAdventure.Entities;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
@@ -5,13 +6,13 @@ using TypeOEngine.Typedeaf.Core.Interfaces;
 
 namespace TextAdventure.Scenes
 {
-    partial class StartScene : Scene, IHasGame
+    partial class StartScene : Scene
     {
         private const int RoomWidth = 13;
         private const int RoomHeight = 7;
-        private Player Player { get; set; } = null!;
         private List<Ogre> Ogres { get; set; } = null!;
         private bool HasStarted { get; set; }
+        [TypeOInject]
         public Game Game { get; set; } = null!;
 
         protected virtual void InternalInitialize()
