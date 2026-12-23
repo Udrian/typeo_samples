@@ -1,0 +1,17 @@
+{
+  "name": "SpaceInvader",
+  "version": "0.1.0",
+  "type": "exe",
+  "dependencies": [
+    "Udrian@TypeOCore-2.1.0",
+    "Udrian@TypeOBasic2d-2.1.0",
+    "Udrian@TypeODesktop-2.1.0",
+    "Udrian@TypeOTK-2.1.0"
+  ],
+  "project": [
+    {
+      "Name": "SpaceInvader",
+      "type": ""
+    }
+  ]
+}

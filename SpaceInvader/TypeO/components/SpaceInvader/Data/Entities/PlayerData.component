@@ -1,0 +1,1 @@
+{"ClassName":"PlayerData","Namespace":"SpaceInvader.Data.Entities","TemplateClass":"TypeDCore.Components.EntityDataComponentTemplate","Icon":null,"BaseInheritedComponent":"TypeOEngine.Typedeaf.Core.Entities.EntityData","Interfaces":[],"Children":[],"Properties":[],"CustomProperties":[],"FormatVersions":{"TypeD":1,"TypeOCore":1,"TypeOBasic2d":1}}

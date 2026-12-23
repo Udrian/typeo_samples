@@ -1,0 +1,1 @@
+{"ClassName":"PlanetSpawnLogic","Namespace":"SpaceInvader.Logics.Scenes","TemplateClass":"TypeDCore.Components.LogicComponentTemplate","Icon":null,"BaseInheritedComponent":"TypeOEngine.Typedeaf.Core.Logic","Interfaces":[],"Children":[],"Properties":[],"CustomProperties":[],"FormatVersions":{"TypeD":1,"TypeOCore":1,"TypeOBasic2d":1}}
