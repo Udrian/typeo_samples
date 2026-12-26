@@ -12,8 +12,7 @@ namespace SpaceInvader.Entities
     partial class Planet : Entity2d
     {
         public PlanetData EntityData => PlanetData;
-        [TypeOInject]
-        public SpaceScene Scene { get; set; }
+        public SpaceScene Scene => Parent as SpaceScene;
         [TypeOInject]
         public Game Game { get; set; }
 
@@ -22,7 +21,9 @@ namespace SpaceInvader.Entities
         // Functions
         protected virtual void InternalInitialize()
         {
-            Drawable.Texture = GameAssets.Texture(Game, "planet.png");
+            if(Scene == null)
+                return;
+
             Position = new Vec2(Random.Next((int)(Scene.Window.Size.X - Size.X)), -Size.Y);
         }
         
@@ -34,6 +35,9 @@ namespace SpaceInvader.Entities
         public virtual void Update(double dt)
         {
             Position = Position.TransformY(EntityData.Speed * dt);
+
+            if(Scene == null)
+                return;
 
             if(Position.X <= Scene.Player.Position.X + Scene.Player.Size.X && (Position.X + Size.X) >= Scene.Player.Position.X &&
                 Position.Y <= Scene.Player.Position.Y + Scene.Player.Size.Y && (Position.Y + Size.Y) >= Scene.Player.Position.Y)

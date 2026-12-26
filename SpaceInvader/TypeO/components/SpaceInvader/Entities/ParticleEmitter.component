@@ -1,0 +1,31 @@
+{
+  "ClassName": "ParticleEmitter",
+  "Namespace": "SpaceInvader.Entities",
+  "TemplateClass": "TypeDBasic2d.Components.Entity2dComponentTemplate",
+  "Icon": null,
+  "BaseInheritedComponent": "TypeOEngine.Typedeaf.TypeOBasic2d.Entities.Entity2d",
+  "Interfaces": [
+    "TypeOEngine.Typedeaf.Core.Interfaces.IUpdatable",
+    "TypeOEngine.Typedeaf.Core.Entities.Interfaces.IDrawable"
+  ],
+  "Children": [],
+  "Properties": [
+    { "Name": "Position", "Value": { "X": 0, "Y": 0 } },
+    { "Name": "Scale", "Value": { "X": 1, "Y": 1 } },
+    { "Name": "SizeMode", "Value": 2 },
+    { "Name": "DrawOrder", "Value": 10 }
+  ],
+  "CustomProperties": [
+    { "Name": "Emitting", "Type": "System.Boolean", "DefaultValue": true, "Group": "Emission", "Access": "Public" },
+    { "Name": "EmissionRate", "Type": "System.Double", "DefaultValue": 60, "Group": "Emission", "Access": "Public" },
+    { "Name": "AutoRemove", "Type": "System.Boolean", "DefaultValue": false, "Group": "Emission", "Access": "Public" },
+    { "Name": "Direction", "Type": "System.Double", "DefaultValue": 0, "Group": "Particles", "Access": "Public" },
+    { "Name": "Spread", "Type": "System.Double", "DefaultValue": 360, "Group": "Particles", "Access": "Public" },
+    { "Name": "Speed", "Type": "System.Double", "DefaultValue": 150, "Group": "Particles", "Access": "Public" },
+    { "Name": "Lifetime", "Type": "System.Double", "DefaultValue": 0.6, "Group": "Particles", "Access": "Public" },
+    { "Name": "ParticleSize", "Type": "System.Double", "DefaultValue": 8, "Group": "Particles", "Access": "Public" },
+    { "Name": "StartColor", "Type": "TypeOEngine.Typedeaf.Core.Common.Color", "DefaultValue": { "A": 255, "R": 255, "G": 255, "B": 224 }, "Group": "Rendering", "Access": "Public" },
+    { "Name": "EndColor", "Type": "TypeOEngine.Typedeaf.Core.Common.Color", "DefaultValue": { "A": 0, "R": 255, "G": 40, "B": 0 }, "Group": "Rendering", "Access": "Public" }
+  ],
+  "FormatVersions": { "TypeD": 1, "TypeOBasic2d": 1, "TypeOCore": 1 }
+}

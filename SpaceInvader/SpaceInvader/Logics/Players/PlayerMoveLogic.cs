@@ -5,6 +5,7 @@ using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Entities.Interfaces;
 using TypeOEngine.Typedeaf.Core.Interfaces;
 using TypeOEngine.Typedeaf.Desktop.Engine.Services;
+using TypeOEngine.Typedeaf.Core.Engine.Events;
 
 namespace SpaceInvader.Logics.Players
 {
@@ -13,8 +14,7 @@ namespace SpaceInvader.Logics.Players
         [TypeOInject]
         private KeyboardInputService KeyboardInputService { get; set; }
 
-        [TypeOInject]
-        public Player Entity { get; set; }
+        public Player Entity { get => (Player)Parent; }
         public IMovementData EntityData => Entity.EntityData;
         public Scene Scene => Entity.Scene;
 
@@ -24,6 +24,7 @@ namespace SpaceInvader.Logics.Players
 
         public override void Update(double dt)
         {
+            Entity.SetEngineThrust(KeyboardInputService.IsDown("Up"));
             if(KeyboardInputService.IsDown("Left") && Entity.Position.X > 0)
             {
                 Entity.Position = Entity.Position.TransformX(-EntityData.Speed * dt);
@@ -54,6 +55,7 @@ namespace SpaceInvader.Logics.Players
                     ShootTimer = 0;
 
                     Entity.Shoot();
+                    OnShoot.Emit(new TypeOEvent());
                 }
             }
         }

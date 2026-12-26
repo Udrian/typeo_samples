@@ -1,30 +1,21 @@
 using TypeOEngine.Typedeaf.Core.Attributes;
-using SpaceInvader.Logics.Players;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
-using TypeOEngine.Typedeaf.Core.Engine.Contents;
-using TypeOEngine.Typedeaf.Core.Interfaces;
 using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;
-using TypeOEngine.Typedeaf.TypeOBasic2d.Entities.Drawables;
+using TypeOEngine.Typedeaf.Core.Engine.Events;
 
 namespace SpaceInvader.Entities
 {
     partial class PowerUp : Entity2d
     {
         public Scene Scene => (Scene)Parent;
-        [TypeOInject]
-        public Game Game { get; set; }
         public Random Random { get; set; } = new Random();
-
-        public DrawableTexture Drawable { get; set; }
-        public override Vec2 Size { get => Drawable.Size; set { } }
 
         public double Speed { get; set; } = 200;
 
         // Functions
         protected virtual void InternalInitialize()
         {
-            Drawable = Drawables.Create(option: new DrawableTextureOption() { Texture = GameAssets.Texture(Game, "powerup.png") });
             Position = new Vec2(Random.Next(0, (int)(Scene.Window.Size.X - Size.X)), -Size.Y);
         }
         
@@ -53,6 +44,7 @@ namespace SpaceInvader.Entities
                 r1y + r1h >= r2y &&
                 r1y <= r2y + r2h)
             {
+                OnPickup.Emit(new TypeOEvent());
                 player.PlayerPowerUpLogic.Activate();
                 Remove();
             }

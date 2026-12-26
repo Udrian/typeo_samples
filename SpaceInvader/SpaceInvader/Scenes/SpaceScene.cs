@@ -16,18 +16,10 @@ namespace SpaceInvader.Scenes
         public KeyboardInputService KeyboardInputService { get; set; }
         [TypeOInject]
         public Game Game { get ; set; }
-        public Font LoadedFont { get; set; }
-        public Player Player { get; set; }
 
         // Functions
         protected virtual void InternalInitialize()
         {
-            
-            LoadedFont = GameAssets.Font(Game, 24);
-
-            Entities.Create<Space>();
-
-            Player = Entities.Create<Player>();
         }
 
         protected virtual void InternalUpdate(double dt)
@@ -36,12 +28,12 @@ namespace SpaceInvader.Scenes
             {
                 Game.Exit();
             }
+
+            ScoreText.Text = $"Score: {ScoreScene.Score}";
         }
 
         protected virtual void InternalDraw(ICanvas canvas)
         {
-            canvas.DrawText($"Score: {ScoreScene.Score}", LoadedFont, new Vec2(15, 45), color: Color.Green);
-
             for(int i = 0; i < Player.EntityData.Health; i++)
             {
                 canvas.DrawImage(Player.HealthTexture, new Vec2(Window.Size.X - (((Player.HealthTexture.Size.X * 0.5 + 15) * i) + 15 + Player.HealthTexture.Size.X), 25), scale: new Vec2(0.5));
@@ -52,6 +44,12 @@ namespace SpaceInvader.Scenes
         {
             Entities.Clear();
             Entities.Update(0);
+            if (GruntTexture.Texture != null)
+                ContentLoader.UnloadContent(GruntTexture.Texture);
+            if (SpeederTexture.Texture != null)
+                ContentLoader.UnloadContent(SpeederTexture.Texture);
+            GruntTexture.Texture = null;
+            SpeederTexture.Texture = null;
         }
         
         public override void OnEnter(Scene from)

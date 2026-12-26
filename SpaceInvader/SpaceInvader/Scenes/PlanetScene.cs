@@ -3,7 +3,6 @@ using SpaceInvader.Entities;
 using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
-using TypeOEngine.Typedeaf.Core.Engine.Contents;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
 using TypeOEngine.Typedeaf.Desktop.Engine.Services;
 
@@ -16,17 +15,10 @@ namespace SpaceInvader.Scenes
         
         [TypeOInject]
         public Game Game { get; set; }
-        
-        public Font LoadedFont { get; set; }
-        public PlayerGround Player { get; set; }
 
         // Functions
         protected virtual void InternalInitialize()
         {
-            
-            LoadedFont = GameAssets.Font(Game, 24);
-
-            Player = Entities.Create<PlayerGround>();
         }
 
         protected virtual void InternalUpdate(double dt)
@@ -35,12 +27,12 @@ namespace SpaceInvader.Scenes
             {
                 Game.Exit();
             }
+
+            ScoreText.Text = $"Score: {ScoreScene.Score}";
         }
 
         protected virtual void InternalDraw(ICanvas canvas)
         {
-            canvas.DrawText($"Score: {ScoreScene.Score}", LoadedFont, new Vec2(15, 45), color: Color.Green);
-
             for(int i = 0; i < Player.EntityData.Health; i++)
             {
                 canvas.DrawImage(Player.HealthTexture, new Vec2(Window.Size.X - (((Player.HealthTexture.Size.X * 0.5 + 15) * i) + 15 + Player.HealthTexture.Size.X), 25), scale: new Vec2(0.5));
@@ -51,6 +43,9 @@ namespace SpaceInvader.Scenes
         {
             Entities.Clear();
             Entities.Update(0);
+            if (RunnerTexture.Texture != null)
+                ContentLoader.UnloadContent(RunnerTexture.Texture);
+            RunnerTexture.Texture = null;
         }
         
         public override void OnEnter(Scene from)

@@ -3,9 +3,10 @@
 // TypeO format versions: {"TypeD":1}
 
 using TypeOEngine.Typedeaf.Core.Engine;
-using TypeOEngine.Typedeaf.Basic2d;
+using TypeOEngine.Typedeaf.Sound;
 using TypeOEngine.Typedeaf.TK;
 using TypeOEngine.Typedeaf.Desktop;
+using TypeOEngine.Typedeaf.Basic2d;
 
 namespace SpaceInvader
 {
@@ -15,9 +16,10 @@ namespace SpaceInvader
         static void Main()
         {
             TypeO.Create<SpaceInvaderGame>("SpaceInvader")
-            .LoadModule<Basic2dModule>()
+            .LoadModule<SoundModule>()
             .LoadModule<TKModule>()
             .LoadModule<DesktopModule>()
+            .LoadModule<Basic2dModule>()
                 .Start();
         }
     }

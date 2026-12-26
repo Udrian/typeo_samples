@@ -2,19 +2,21 @@ using TypeOEngine.Typedeaf.Core.Attributes;
 using SpaceInvader.Entities;
 using SpaceInvader.Scenes;
 using TypeOEngine.Typedeaf.Core;
+using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Interfaces;
 
 namespace SpaceInvader.Logics.Aliens
 {
     partial class AlienBulletDamageLogic : Logic
     {
-        [TypeOInject]
-        public Alien Entity { get; set; }
+        public Alien Entity { get => Parent as Alien; }
         public Scene Scene => Entity.Scene;
 
 
         public override void Update(double dt)
         {
+            if(Entity == null) return;
+            
             foreach(var bullet in Scene.Entities.List<Bullet>())
             {
                 if(bullet.WillBeDeleted) continue;
@@ -38,10 +40,12 @@ namespace SpaceInvader.Logics.Aliens
                     Entity.EntityData.Health--;
                     if(Entity.EntityData.Health <= 0)
                     {
-                        Entity.Remove();
+                        Entity.Explode();
                         ScoreScene.Score++;
                         break;
                     }
+                    ParticleEmitter.Burst(Scene, bullet.Position + bullet.Size * 0.5, 8,
+                        Color.CapeHoney, new Color(0, 255, 140, 0), speed: 85, lifetime: 0.22, size: 4);
                 }
             }
         }

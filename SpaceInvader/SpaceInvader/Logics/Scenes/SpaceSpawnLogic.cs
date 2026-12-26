@@ -1,26 +1,23 @@
-using TypeOEngine.Typedeaf.Core.Attributes;
 using SpaceInvader.Data.Scenes;
 using SpaceInvader.Entities;
 using SpaceInvader.Entities.Aliens;
-using SpaceInvader.Logics.Aliens;
 using SpaceInvader.Scenes;
 using TypeOEngine.Typedeaf.Core;
-using TypeOEngine.Typedeaf.Core.Engine;
 using TypeOEngine.Typedeaf.Core.Entities;
-using TypeOEngine.Typedeaf.Core.Entities.Interfaces;
-using TypeOEngine.Typedeaf.Core.Interfaces;
 
 namespace SpaceInvader.Logics.Scenes
 {
     partial class SpaceSpawnLogic : Logic
     {
-        [TypeOInject]
-        public SpaceSceneData EntityData { get; set; }
-        public SpaceScene Scene => (SpaceScene)((Entity)Parent).Parent;
+        public SpaceSceneData EntityData { get => Scene?.SpaceSceneData; }
+        public SpaceScene Scene => ((Entity)Parent)?.Parent as SpaceScene;
         public Random Random { get; set; } = new Random();
 
         public override void Update(double dt)
         {
+            if(Scene == null)
+                return;
+
             if(!EntityData.PlanetSpawned)
             {
                 EntityData.PlanetSpawnTimer += dt;

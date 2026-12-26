@@ -4,18 +4,16 @@ using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
-using TypeOEngine.Typedeaf.Core.Entities.Interfaces;
-using TypeOEngine.Typedeaf.Core.Interfaces;
 using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;
+using SpaceInvader.Scenes;
 
 namespace SpaceInvader.Entities
 {
     partial class Space : Entity2d
     {
-        public SpaceData EntityData => SpaceData;
-        public Scene Scene => (Scene)Parent;
         [TypeOInject]
         public Game Game { get; set; }
+        public SpaceScene Scene => Game.Scenes.GetScene<SpaceScene>();
         public Random Random { get; set; } = new Random();
         private List<Vec2> Stars { get; set; }
         
@@ -23,7 +21,7 @@ namespace SpaceInvader.Entities
         protected virtual void InternalInitialize()
         {
             Stars = new List<Vec2>();
-            for(int i = 0; i < EntityData.NumberOfStars; i++)
+            for(int i = 0; i < SpaceData.NumberOfStars; i++)
             {
                 Stars.Add(new Vec2(Random.Next((int)Scene.Window.Size.X), Random.Next(-(int)Scene.Window.Size.Y, (int)Scene.Window.Size.Y)));
             }
@@ -39,7 +37,7 @@ namespace SpaceInvader.Entities
             for(int i = 0; i < Stars.Count; i++)
             {
                 var star = Stars[i];
-                star.Y += EntityData.Speed * dt;
+                star.Y += SpaceData.Speed * dt;
                 if(star.Y > Scene.Window.Size.Y)
                     star = new Vec2(Random.Next((int)Scene.Window.Size.X), Random.Next(-(int)Scene.Window.Size.Y, 0));
 

@@ -7,6 +7,7 @@ using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Entities.Interfaces;
 using TypeOEngine.Typedeaf.Core.Interfaces;
 using TypeOEngine.Typedeaf.Desktop.Engine.Services;
+using TypeOEngine.Typedeaf.Core.Engine.Events;
 
 namespace SpaceInvader.Logics.Players
 {
@@ -15,8 +16,7 @@ namespace SpaceInvader.Logics.Players
         [TypeOInject]
         private KeyboardInputService KeyboardInputService { get; set; }
         public IMovementData EntityData => Entity.EntityData;
-        [TypeOInject]
-        public Player Entity { get; set; }
+        public Player Entity { get => (Player)Parent; }
         public Scene Scene => Entity.Scene;
 
         private readonly List<(double ShootTimer, double PowerUpTimer)> ActivePowerUps = new();
@@ -42,6 +42,7 @@ namespace SpaceInvader.Logics.Players
                 if(KeyboardInputService.IsDown("Shoot") && timers.ShootTimer >= ShootTime)
                 {
                     timers.ShootTimer = 0;
+                    OnShoot.Emit(new TypeOEvent());
                     Scene.Entities.Create<Bullet>(new Vec2(Entity.Position.X + Entity.Size.X / 2 - 2, Entity.Position.Y)).EntityData.Speed += EntityData.Speed;
                 }
 

@@ -1,4 +1,3 @@
-using TypeOEngine.Typedeaf.Core.Attributes;
 using SpaceInvader.Logics.Aliens;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
@@ -10,8 +9,6 @@ namespace SpaceInvader.Entities.Aliens
 {
     class AlienRunner : Stub<Alien>
     {
-        [TypeOInject]
-        public Game Game { get; set; }
         public Random Random { get; set; } = new Random();
 
         protected override void Cleanup()
@@ -29,7 +26,7 @@ namespace SpaceInvader.Entities.Aliens
             entity.EntityData.Speed = 250;
             entity.EntityData.Health = 2;
 
-            entity.Drawable.Texture = GameAssets.Texture(Game, "alien_ground.png");
+            entity.Drawable.Texture = ((SpaceInvader.Scenes.PlanetScene)entity.Scene).RunnerTexture.Texture;
 
             entity.Position = new Vec2(Random.Next((int)entity.Scene.Window.Size.X) - entity.Size.X, -entity.Size.Y);
         }

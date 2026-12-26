@@ -1,9 +1,9 @@
 using TypeOEngine.Typedeaf.Core.Attributes;
-using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;
 using TypeOEngine.Typedeaf.Core;
-using TypeOEngine.Typedeaf.Core.Common;
-using TypeOEngine.Typedeaf.Core.Engine.Contents;
+using TypeOEngine.Typedeaf.Core.Engine;
 using TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;
+using TypeOEngine.Typedeaf.Core.Engine.Interfaces;
+using TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;
 using TypeOEngine.Typedeaf.Desktop.Engine.Services;
 
 namespace SpaceInvader.Scenes
@@ -16,24 +16,29 @@ namespace SpaceInvader.Scenes
         
         [TypeOInject]
         public KeyboardInputService KeyboardInputService { get; set; }
-        public Font LoadedFont { get; set; }
 
-        // Functions
-        protected virtual void InternalInitialize()
-        {
-            LoadedFont = GameAssets.Font(Game, 54);
-        }
+        [TypeOInject]
+        private ILogger Logger { get; set; }
+
+        private static int HighScore;
+        protected virtual void InternalInitialize() { }
+
         protected virtual void InternalUpdate(double dt)
         {
             if(KeyboardInputService.IsDown("Quit"))
             {
                 Game.Exit();
             }
+            else if (KeyboardInputService.IsPressed(KeyboardKey.Enter))
+            {
+                Score = 0;
+                Scenes.ClearScenes();
+                Scenes.SetScene<SpaceScene>();
+            }
         }
 
         protected virtual void InternalDraw(ICanvas canvas)
         {
-            canvas.DrawText($"Score: {Score}", LoadedFont, new Vec2(15, Window.Size.Y * 0.5 - 27), color: Color.Green);
         }
         
         protected override void Cleanup()
@@ -42,6 +47,22 @@ namespace SpaceInvader.Scenes
         
         public override void OnEnter(Scene from)
         {
+            SaveWarning.Hidden = true;
+            try
+            {
+                var savedHighScore = HighScoreStore.Load();
+                HighScore = Math.Max(Math.Max(HighScore, savedHighScore), Score);
+                if (HighScore > savedHighScore)
+                    HighScoreStore.Save(HighScore);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException)
+            {
+                HighScore = Math.Max(HighScore, Score);
+                SaveWarning.Hidden = false;
+                Logger.Log(LogLevel.Warning, $"Unable to load or save the high score: {ex.Message}");
+            }
+            ScoreValue.Text = Score.ToString();
+            HighScoreValue.Text = HighScore.ToString();
         }
         
         public override void OnExit(Scene to)

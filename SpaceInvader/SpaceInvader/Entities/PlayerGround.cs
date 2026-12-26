@@ -1,6 +1,5 @@
 
 using TypeOEngine.Typedeaf.Core.Common;
-using TypeOEngine.Typedeaf.Core.Engine.Contents;
 
 namespace SpaceInvader.Entities
 {
@@ -10,12 +9,17 @@ namespace SpaceInvader.Entities
         protected override void InternalInitialize()
         {
             base.InternalInitialize();
-            Drawable.Texture = GameAssets.Texture(Game, "player_ground.png");
+            Drawable.Texture = GroundTexture.Texture;
+            Position = new Vec2(100, Scene.Window.Size.Y * 0.8f);
         }
         
         protected override void Cleanup()
         {
             base.Cleanup();
+        }
+
+        protected override void CreateEngineExhaust()
+        {
         }
         
         public override void Shoot()

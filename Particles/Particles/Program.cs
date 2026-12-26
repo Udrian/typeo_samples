@@ -3,9 +3,9 @@
 // TypeO format versions: {"TypeD":1}
 
 using TypeOEngine.Typedeaf.Core.Engine;
-using TypeOEngine.Typedeaf.Basic2d;
 using TypeOEngine.Typedeaf.TK;
 using TypeOEngine.Typedeaf.Desktop;
+using TypeOEngine.Typedeaf.Basic2d;
 
 namespace Particles
 {
@@ -15,9 +15,9 @@ namespace Particles
         static void Main()
         {
             TypeO.Create<ParticlesGame>("Particles")
-            .LoadModule<Basic2dModule>()
             .LoadModule<TKModule>()
             .LoadModule<DesktopModule>()
+            .LoadModule<Basic2dModule>()
                 .Start();
         }
     }

@@ -20,6 +20,15 @@ namespace SpaceInvader.Entities
         protected virtual void InternalInitialize()
         {
         }
+
+        public void Explode()
+        {
+            if (WillBeDeleted) return;
+            var bounds = ScreenBounds;
+            ParticleEmitter.Burst(Scene, bounds.Pos + bounds.Size * 0.5, 40,
+                Color.LightYellow, new Color(0, 255, 40, 0), size: 10);
+            Remove();
+        }
         
         protected override void Cleanup()
         {
